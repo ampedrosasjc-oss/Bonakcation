@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pili Pals</title>
-<meta name="claude:search" content="Pili Pals: a funny road-trip planner app for a family drive to Bicol. It has a cartoon volcano mascot and a floating baby mascot that crack jokes, a departure countdown, hotel bookings you add yourself, an expense and budget tracker with gas and toll quick-adds, a driver break timer, a car checklist, a Bicol food and sights bingo card, mini games (make the volcano erupt with joy, feed the baby, clear the clouds off the volcano, a Bicol quiz, car challenges, and finding eight little pili-nut characters hidden around the page), a packing list and a photo album. Warm cream, light brown, terracotta and green colors, like a playful travel scrapbook, with little pili-nut characters patterned in the background and cute sound effects.">
+<meta name="claude:search" content="Pili Pals: a funny road-trip planner app for a family drive to Bicol. It has a cartoon volcano mascot and a floating baby mascot that drifts around the page and cracks jokes, a departure countdown, hotel bookings you add yourself, an expense and budget tracker with gas and toll quick-adds, a driver break timer, a car checklist, a Bicol food and sights bingo card, mini games (make the volcano erupt with joy, feed the baby, clear the clouds off the volcano, a Bicol quiz, car challenges, and finding eight little pili-nut characters hidden around the page), a packing list and a photo album. Warm cream, light brown, terracotta and green colors, like a playful travel scrapbook, with little pili-nut characters patterned in the background and cute sound effects.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -71,7 +71,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <div id="cdn">Set your alis date below, Bonak.</div>
       <div class="hbtns"><button class="btn" id="joke">Another hirit</button><a class="btn" href="#trip" style="display:inline-flex;align-items:center;text-decoration:none">Set up the trip</a></div>
     </div>
-    <div class="stage" aria-label="Mayon the volcano mascot and Shingshing the floating baby mascot">
+    <div class="stage" aria-label="Mayon the volcano mascot and Shingshing the floating baby mascot (who also floats around the whole page)">
       <svg viewBox="0 0 400 350" aria-hidden="true">
         <ellipse cx="250" cy="330" rx="170" ry="22" fill="#3d6239"/>
         <path d="M90 330 C150 300 190 150 232 92 C238 84 262 84 268 92 C310 150 350 300 410 330Z" fill="#a8774f"/>
@@ -488,6 +488,17 @@ footer small{display:block;font:600 14px Nunito,sans-serif;opacity:.85;margin-to
   .swipe{display:block}
 }
 </style>
+<style>
+.roam{position:fixed;left:0;top:0;z-index:25;width:64px;height:64px;will-change:transform;pointer-events:none}
+.roam .rh{width:64px;height:64px;border-radius:50%;border:3px solid #fff6e6;background:#ead6b8 center/cover no-repeat;box-shadow:0 8px 18px rgba(0,0,0,.28);cursor:pointer;pointer-events:auto;animation:rbob 2.4s ease-in-out infinite}
+.roam .rh.wig{animation:shake .5s ease-in-out 2}
+@keyframes rbob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+.roam .rb{position:absolute;bottom:72px;left:50%;transform:translateX(-50%) scale(.6);opacity:0;background:#fff6e6;color:#3b2418;border-radius:14px;padding:6px 12px;font-weight:800;font-size:14px;line-height:1.25;width:max-content;max-width:200px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.2);transition:opacity .2s,transform .2s;pointer-events:none}
+.roam .rb.on{opacity:1;transform:translateX(-50%) scale(1)}
+.roam.flip .rb{left:auto;right:0;transform:none}
+.roam .rn{position:absolute;left:50%;top:60px;transform:translateX(-50%);background:#c4623d;color:#fff6e6;border-radius:99px;padding:0 8px;font:800 11px/18px "Baloo 2",sans-serif;white-space:nowrap;pointer-events:none}
+</style>
+<div class="roam" id="roam" aria-hidden="false"><div class="rb" id="rb" role="status" aria-live="polite"></div><div class="rh" id="rh" role="button" tabindex="0" aria-label="Shingshing is floating around. Tap him." style="background-image:url(copilot.jpg)"></div><span class="rn">Shingshing</span></div>
 <div class="palsay" id="palsay" role="status" aria-live="polite"></div>
 <footer class="band">Ingat sa biyahe, Bonak! — love, the Pili Pals<small>Made with love (and a little bullying) by your sister.</small></footer>
 
@@ -762,6 +773,30 @@ const drawPals=()=>{const got=pals(),n=PALS.filter(p=>got[p.id]).length;$('pfn')
   $('palgrid').innerHTML=PALS.map(p=>`<div class="${got[p.id]?'got':''}">${palSVG(p.pose,p.c[0],p.c[1])}${got[p.id]?p.n:'???'}</div>`).join('')};
 on('meta',drawPals);drawPals();
 $('palreset').addEventListener('click',()=>{sfx('whoosh');put('meta','pals',{});palToast('Nagtago ulit ang Pili Pals!','Hanapin mo ulit sila, Bonak.')});
+
+/* ---------- shingshing floats around ---------- */
+{
+const ro=$('roam'),rh=$('rh'),rb=$('rb');
+const CTX={hero:['Tati, ako na bahala kay Mayon!','Hi Tati! Sama ako ha.'],trip:['Tati, kailan tayo aalis?','Set mo na yung date, Tati!'],hotels:['Tati, may pool ba yung hotel?','Tabi tayo matulog, Tati.'],drive:['Tati, gisingin mo yung driver!','Wag kang matulog sa shotgun, Tati!'],money:['Tati, ang mahal! Joke lang.','Tati, libre mo ako ng pili tart.'],bingo:['Tati, ako mag-mark ng bingo!','Sili ice cream? Ikaw na lang, Tati.'],games:['Tati, laro tayo!','Pa-erupt natin si Mayon, Tati!'],pack:['Tati, isama mo ako sa bag!','Wag mong kalimutan yung snacks ko, Tati.'],photos:['Tati, picture tayo!','Ako dapat ang cover photo, Tati.']};
+let cur='hero';
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const id=e.target.id||(e.target.classList.contains('hero')?'hero':'');if(CTX[id])cur=id}},{rootMargin:'-40% 0px -40% 0px'});
+document.querySelectorAll('header.hero,section[id]').forEach(el=>io.observe(el));
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let x=innerWidth-90,y=innerHeight-150,tx=x,ty=y,vx=0,vy=0,pause=0,lastT=0,hideT;
+const pick=()=>{const W=innerWidth,H=innerHeight;tx=12+Math.random()*(W-90);ty=80+Math.random()*(H-200)};
+const talk=(t,ms)=>{rb.textContent=t;rb.classList.add('on');clearTimeout(hideT);hideT=setTimeout(()=>rb.classList.remove('on'),ms||2600)};
+const step=t=>{const dt=Math.min(50,t-(lastT||t))/16;lastT=t;
+  if(!rm&&!document.hidden&&t>pause){const dx=tx-x,dy=ty-y,d=Math.hypot(dx,dy);if(d<20)pick();
+    vx+=(dx/(d||1))*.06*dt;vy+=(dy/(d||1))*.06*dt;const sp=Math.hypot(vx,vy),mx=1.6;if(sp>mx){vx*=mx/sp;vy*=mx/sp}vx*=.985;vy*=.985;x+=vx*dt;y+=vy*dt}
+  x=Math.max(6,Math.min(innerWidth-70,x));y=Math.max(60,Math.min(innerHeight-90,y));
+  ro.style.transform=`translate(${x}px,${y}px)`;ro.classList.toggle('flip',x>innerWidth-150);requestAnimationFrame(step)};
+pick();requestAnimationFrame(step);
+const tap=()=>{sfx('giggle');rh.classList.remove('wig');void rh.offsetWidth;rh.classList.add('wig');pause=performance.now()+2200;const L=[...CTX[cur],...KID];talk(L[Math.floor(Math.random()*L.length)]);setTimeout(pick,2200)};
+rh.addEventListener('click',tap);rh.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap()}});
+rh.addEventListener('animationend',()=>rh.classList.remove('wig'));
+addEventListener('resize',pick);
+setInterval(()=>{if(!document.hidden&&Math.random()<.5){const L=CTX[cur];talk(L[Math.floor(Math.random()*L.length)])}},16000);
+}
 
 /* ---------- photos ---------- */
 let cur=null,armed=false;
