@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bonakcation</title>
+<meta name="claude:search" content="A funny road-trip planner app for a family drive to Bicol. It has a cartoon volcano mascot and a bobblehead co-pilot that crack jokes, a departure countdown, hotel bookings you add yourself, an expense and budget tracker with gas and toll quick-adds, a driver break timer, a car checklist, a Bicol food and sights bingo card, a packing list and a photo album. Warm cream, light brown, terracotta and green colors, like a playful travel scrapbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6ecd9,#24170f);--card:light-dark(#fffaf0,#33231a);--ink:light-dark(#3b2418,#f6ecd9);--soft:light-dark(#7a5a44,#d9bfa3);--tc:light-dark(#c4623d,#e58a62);--gr:light-dark(#4f7a4a,#8dbb7f);--br:light-dark(#d9bb94,#6b4a33);--brl:light-dark(#ead6b8,#4a3325);--line:light-dark(#d9bb94,#5b3f2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(28px,4vw,40px);font-weight:800;margin-bottom:6px}
+.sub{color:var(--soft);margin:0 0 18px;max-width:62ch}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+button,input,select,textarea{font:inherit}
+input,select,textarea{font-size:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:8px 10px;min-height:44px;width:100%}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,label:focus-within{outline:3px solid var(--tc);outline-offset:2px}
+.btn{border:0;background:var(--tc);color:#fff;border-radius:999px;padding:0 18px;min-height:44px;font-weight:800;cursor:pointer;white-space:nowrap}
+.btn.g{background:var(--gr)}.btn.o{background:none;color:var(--tc);border:2px solid var(--tc)}
+.card{background:var(--card);border-radius:24px;padding:20px;border:2px solid var(--line)}
+.del{border:0;background:none;color:var(--soft);cursor:pointer;font-size:22px;line-height:1;min-width:40px;min-height:40px;border-radius:50%}
+.note{font-size:14px;color:var(--soft)}
+.swipe{display:none;font-size:13px;font-weight:800;color:var(--soft);margin:0 0 10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--gr);color:#fff6e6;overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+.hero h1{font-size:clamp(46px,7vw,76px);font-weight:800;color:#fff6e6}
+.hero .tag{font-size:19px;margin:6px 0 18px;max-width:30em;color:#f3e3c7}
+.cd{display:flex;gap:8px;flex-wrap:wrap}
+.cd div{background:#fff6e6;color:#3b2418;border-radius:18px;padding:8px 14px;text-align:center;min-width:72px}
+.cd b{display:block;font:800 30px/1 "Baloo 2",sans-serif;color:#c4623d}
+.cd span{font-size:13px;font-weight:700}
+#cdn{margin-top:10px;font-weight:800;color:#f3e3c7}
+.stage{position:relative;aspect-ratio:1.15;max-height:420px;width:100%}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.bob{position:absolute;left:4%;bottom:6%;width:34%;text-align:center}
+.bob .head{width:100%;aspect-ratio:1;border-radius:50%;border:5px solid #fff6e6;box-shadow:0 8px 0 rgba(0,0,0,.18);background:#ead6b8 center/cover no-repeat;transform-origin:50% 95%;animation:bob 2.2s ease-in-out infinite;cursor:pointer}
+.bob .neck{width:16%;height:14px;margin:-4px auto 0;background:#e9c39f;border-radius:4px}
+.bob .body{width:62%;margin:0 auto;height:46px;background:#c4623d;border-radius:30px 30px 10px 10px;color:#fff6e6;font:800 13px/46px "Baloo 2",sans-serif}
+@keyframes bob{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) translateY(-3px)}}
+.bob .head.shake{animation:shake .5s ease-in-out 2}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+.bub{position:absolute;background:#fff6e6;color:#3b2418;border-radius:20px;padding:10px 14px;font-weight:800;font-size:15px;line-height:1.3;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.bub::after{content:"";position:absolute;width:16px;height:16px;background:#fff6e6;transform:rotate(45deg)}
+#bm{right:2%;top:0;max-width:58%}#bm::after{bottom:-7px;left:40%}
+#bc{left:0;top:18%;max-width:46%}#bc::after{bottom:-7px;left:30%}
+.hbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.hbtns .btn{background:#fff6e6;color:#3b2418}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.stage{order:-1;max-height:340px}.bub{font-size:14px}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Bonakcation</h1>
+      <p class="tag">Ang road trip ni Bonak papuntang Bicol. Siya ang driver, kami ang taga-kain.</p>
+      <div class="cd"><div><b id="cdd">–</b><span>days</span></div><div><b id="cdh">–</b><span>hours</span></div><div><b id="cdm">–</b><span>mins</span></div></div>
+      <div id="cdn">Set your alis date below, Bonak.</div>
+      <div class="hbtns"><button class="btn" id="joke">Another hirit</button><a class="btn" href="#trip" style="display:inline-flex;align-items:center;text-decoration:none">Set up the trip</a></div>
+    </div>
+    <div class="stage" aria-label="Mayo the Mayon volcano mascot and the bobblehead co-pilot">
+      <svg viewBox="0 0 400 350" aria-hidden="true">
+        <ellipse cx="250" cy="330" rx="170" ry="22" fill="#3d6239"/>
+        <path d="M90 330 C150 300 190 150 232 92 C238 84 262 84 268 92 C310 150 350 300 410 330Z" fill="#a8774f"/>
+        <path d="M232 92 C238 84 262 84 268 92 C285 116 300 150 312 180 C290 170 270 190 250 175 C230 190 210 170 188 180 C200 150 215 116 232 92Z" fill="#c4623d"/>
+        <path d="M120 318 C170 300 200 230 214 214 C240 240 270 225 290 214 C310 250 340 300 385 318Z" fill="#6f9b5f"/>
+        <path d="M250 175 C245 210 252 260 236 318" stroke="#8a5d3b" stroke-width="5" fill="none" opacity=".5"/>
+        <g id="puff"><circle cx="250" cy="62" r="20" fill="#f3e3c7"/><circle cx="272" cy="44" r="16" fill="#f3e3c7"/><circle cx="292" cy="26" r="12" fill="#f3e3c7"/></g>
+        <ellipse cx="232" cy="205" rx="9" ry="12" fill="#3b2418"/><ellipse cx="268" cy="205" rx="9" ry="12" fill="#3b2418"/>
+        <circle cx="235" cy="201" r="3" fill="#fff"/><circle cx="271" cy="201" r="3" fill="#fff"/>
+        <ellipse cx="216" cy="228" rx="11" ry="6" fill="#e58a62" opacity=".8"/><ellipse cx="284" cy="228" rx="11" ry="6" fill="#e58a62" opacity=".8"/>
+        <path d="M236 230 Q250 246 264 230" stroke="#3b2418" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <text x="250" y="292" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="20" fill="#fff6e6">MAYO</text>
+      </svg>
+      <div class="bub" id="bm">Bonak, seatbelt muna bago selfie.</div>
+      <div class="bub" id="bc">Are we there yet?</div>
+      <div class="bob"><div class="head" id="head" role="button" tabindex="0" aria-label="Tap the co-pilot" style="background-image:url(copilot.jpg)"></div><div class="neck"></div><div class="body">CO-PILOT</div></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--tc)}
+.nav .scroll{display:flex;gap:2px;max-width:1100px;margin:0 auto;padding:6px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+.nav .scroll::-webkit-scrollbar{display:none}
+.nav a{flex:none;color:#fff;text-decoration:none;font-weight:800;font-size:15px;padding:10px 12px;border-radius:999px}
+.nav a:hover{background:rgba(255,255,255,.2)}
+html{scroll-padding-top:64px}
+</style>
+<nav class="nav" aria-label="Sections"><div class="scroll"><a href="#trip">Trip</a><a href="#hotels">Hotels</a><a href="#drive">Driver</a><a href="#money">Gastos</a><a href="#bingo">Bingo</a><a href="#pack">Pack</a><a href="#photos">Photos</a></div></nav>
+
+<style>
+.trip .tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end}
+.trip label{font-size:13px;font-weight:800;color:var(--soft);display:flex;flex-direction:column;gap:3px}
+.st{font-size:14px;font-weight:700;color:var(--gr);min-height:20px;margin-top:8px}
+@media(max-width:760px){.trip .tgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+<section class="band trip" id="trip">
+  <div class="wrap">
+    <h2>The plan (kuno)</h2>
+    <p class="sub">Fill this in once. Mayo will count down and nag you accordingly.</p>
+    <form class="card" id="tripf">
+      <div class="tgrid">
+        <label>Alis date &amp; time<input type="datetime-local" id="tdep"></label>
+        <label>From<input type="text" id="tfrom" placeholder="Manila"></label>
+        <label>To<input type="text" id="tto" placeholder="Legazpi, Albay"></label>
+        <label>Uwi date<input type="date" id="tret"></label>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px"><button class="btn">Save plan</button><span class="st" id="tst"></span></div>
+    </form>
+  </div>
+</section>
+
+<style>
+.hot{background:var(--brl)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:start}
+.hform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.hform label{font-size:13px;font-weight:800;color:var(--soft);display:flex;flex-direction:column;gap:3px}
+.hform .full{grid-column:1/-1}
+.hform textarea{min-height:70px;resize:vertical}
+.hl{display:grid;gap:12px}
+.hc{background:var(--card);border-radius:22px;padding:16px;border-left:8px solid var(--tc)}
+.hc h3{font-size:24px;font-weight:800}
+.hc .meta{color:var(--soft);font-weight:700;font-size:14px;margin:2px 0 8px}
+.hc dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 10px;font-size:15px}
+.hc dt{color:var(--soft)}.hc dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.hc .acts{display:flex;gap:8px;flex-wrap:wrap}
+.empty{border:2px dashed var(--line);border-radius:22px;padding:28px 18px;text-align:center;color:var(--soft)}
+.empty b{display:block;font:800 22px "Baloo 2",sans-serif;color:var(--ink)}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}}
+</style>
+<section class="band hot" id="hotels">
+  <div class="wrap">
+    <h2>Saan tayo matutulog?</h2>
+    <p class="sub">Add each hotel you booked. One tap puts the cost into Gastos.</p>
+    <div class="hgrid">
+      <form class="card hform" id="hf">
+        <label class="full">Hotel name<input type="text" id="hn" required placeholder="e.g. Hotel sa paanan ni Mayo"></label>
+        <label class="full">Area / address<input type="text" id="ha" placeholder="Legazpi City"></label>
+        <label>Check-in<input type="date" id="hi"></label>
+        <label>Check-out<input type="date" id="ho"></label>
+        <label>Booking ref<input type="text" id="hr"></label>
+        <label>Total price ₱<input type="number" id="hp" min="0" step="0.01" inputmode="decimal"></label>
+        <label class="full">Hotel phone<input type="tel" id="hph" inputmode="tel"></label>
+        <label class="full">Notes<textarea id="hno" placeholder="Parking? Breakfast? May aircon ba?"></textarea></label>
+        <div class="full" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="hsave">Add hotel</button><button type="button" class="btn o" id="hcancel" hidden>Cancel edit</button></div>
+      </form>
+      <div class="hl" id="hlist"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.drv .dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.timer{background:var(--ink);color:var(--bg);border-radius:24px;padding:22px;text-align:center}
+.timer h3{font-size:24px;color:var(--bg)}
+.timer .big{font:800 clamp(48px,9vw,72px)/1 "Baloo 2",sans-serif;margin:10px 0 4px;font-variant-numeric:tabular-nums}
+.timer .msg{font-weight:800;min-height:24px}
+.timer .msg.warn{color:#ffb38f}
+.timer .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.timer .btn.o{color:var(--bg);border-color:var(--bg)}
+.qa{margin-top:16px;background:var(--card);border-radius:24px;padding:18px;border:2px solid var(--line)}
+.qa h3{font-size:22px}
+.qa .r{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.qa input{flex:1 1 120px;width:auto}
+.ck{display:grid;gap:6px}
+.ck label{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid transparent;border-radius:16px;padding:6px 12px;min-height:46px;cursor:pointer}
+.ck label:has(input:checked){border-color:var(--line);color:var(--soft);text-decoration:line-through}
+.ck input[type=checkbox]{appearance:none;width:24px;height:24px;border:2px solid var(--gr);border-radius:8px;flex:none;margin:0;min-height:0;padding:0;display:grid;place-items:center;background:none}
+.ck input[type=checkbox]:checked{background:var(--gr)}
+.ck input[type=checkbox]:checked::after{content:"✓";color:#fff;font-weight:800;font-size:15px}
+.ck span{flex:1}
+.addr{display:flex;gap:8px;margin-top:10px}
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:10px;font-weight:800}
+.prog b{font:800 30px "Baloo 2",sans-serif;color:var(--gr)}
+.bar{flex:1;height:12px;background:var(--brl);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gr);transition:width .3s}
+@media(max-width:860px){.drv .dgrid{grid-template-columns:1fr}}
+</style>
+<section class="band drv" id="drive">
+  <div class="wrap">
+    <h2>Driver's corner ni Bonak</h2>
+    <p class="sub">The long drive to Bicol is no joke (the rest of this app is). Rest every 2 hours, drink water, and let someone else hold the phone.</p>
+    <div class="dgrid">
+      <div>
+        <div class="timer">
+          <h3>Pahinga timer</h3>
+          <div class="big" id="tm">0:00</div>
+          <div class="msg" id="tmm">Tap start pag umalis na.</div>
+          <div class="row"><button class="btn" id="tstart">Start drive</button><button class="btn g" id="tbreak">Nag-break na ako</button><button class="btn o" id="tstop">Tapos na drive</button></div>
+        </div>
+        <div class="qa">
+          <h3>Quick gastos</h3>
+          <div class="r"><input type="number" id="qamt" min="0" step="0.01" inputmode="decimal" placeholder="₱ amount" aria-label="Amount"><button class="btn" data-q="Gas">+ Gas</button><button class="btn g" data-q="Toll">+ Toll</button><button class="btn o" data-q="Food">+ Food</button></div>
+          <div class="st" id="qst"></div>
+        </div>
+        <p class="note">Emergency: call <b>911</b> anywhere in the Philippines. Pull over somewhere safe first.</p>
+      </div>
+      <div>
+        <h3 style="font-size:24px;margin-bottom:8px">Car check bago umalis</h3>
+        <div class="prog"><b id="ccn">0/0</b><div class="bar"><i id="ccb"></i></div></div>
+        <div class="ck" id="car"></div>
+        <form class="addr" id="carf"><input type="text" id="carn" placeholder="Add a car to-do" aria-label="Add a car to-do"><button class="btn">Add</button></form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.money{background:var(--brl)}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:start}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;margin:14px 0 10px}
+.nums b{display:block;font:800 clamp(20px,3vw,28px)/1.1 "Baloo 2",sans-serif}
+.nums b.left{color:var(--gr)}.nums b.over{color:var(--tc)}
+.nums span{font-size:13px;color:var(--soft);font-weight:700}
+.mbar{height:14px;background:var(--brl);border-radius:99px;overflow:hidden}
+.mbar i{display:block;height:100%;width:0;background:var(--tc)}
+.roast{margin-top:10px;font-weight:800;color:var(--soft)}
+.cats{display:grid;gap:6px;margin-top:14px}
+.cat{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px}
+.cat .tr{background:var(--brl);border-radius:99px;height:12px}.cat i{display:block;height:12px;border-radius:99px;background:var(--tc)}
+.bset{display:flex;gap:8px;align-items:center}
+.bset label{font-weight:800;white-space:nowrap;flex:none}.bset input{flex:1 1 0;width:auto}
+.eform{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px;margin-bottom:10px}
+.eform .r{grid-column:1/-1;display:flex;gap:8px}
+.elist{list-style:none;margin:0;padding:0}
+.elist li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line)}
+.elist small{display:block;color:var(--soft);font-size:13px}
+.elist .amt{font-weight:800}
+@media(max-width:860px){.mgrid{grid-template-columns:1fr}}
+</style>
+<section class="band money" id="money">
+  <div class="wrap">
+    <h2>Gastos ni Bonak</h2>
+    <p class="sub">Every peso, accounted for. Mayo is judging silently (not really, she just watches).</p>
+    <div class="mgrid">
+      <div class="card">
+        <form class="bset" id="bf"><label for="bud">Budget ₱</label><input type="number" id="bud" min="0" step="1" inputmode="decimal" placeholder="e.g. 20000"><button class="btn">Set</button></form>
+        <div class="nums"><div><b id="nb">–</b><span>budget</span></div><div><b id="ns">₱0</b><span>gastos</span></div><div><b id="nl" class="left">–</b><span>natira</span></div></div>
+        <div class="mbar"><i id="mb"></i></div>
+        <div class="roast" id="roast"></div>
+        <div class="cats" id="cats"></div>
+      </div>
+      <div class="card">
+        <form class="eform" id="ef">
+          <input type="text" id="ex" placeholder="Saan napunta ang pera?" aria-label="What was it for">
+          <input type="number" id="ea" min="0" step="0.01" inputmode="decimal" placeholder="₱" aria-label="Amount">
+          <div class="r"><select id="ec" aria-label="Category"></select><button class="btn">Add</button></div>
+        </form>
+        <ul class="elist" id="el"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.bg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.bg button{aspect-ratio:1;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:8px;font-weight:800;font-size:14px;line-height:1.2;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;position:relative}
+.bg button.on{background:var(--gr);border-color:var(--gr);color:#fff}
+.bg button.on::after{content:"✓";position:absolute;top:6px;right:10px;font-size:16px}
+.bgtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.bgtop b{font:800 28px "Baloo 2",sans-serif;color:var(--tc)}
+@media(max-width:600px){.bg{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.bg button{font-size:13px;border-radius:16px}}
+</style>
+<section class="band" id="bingo">
+  <div class="wrap">
+    <h2>Bicol bingo</h2>
+    <p class="sub">Tap a square once you've done it. Complete the card and Mayo will erupt. With joy. Joy lang.</p>
+    <div class="bgtop"><b id="bgn">0/12</b><span class="note" id="bgm">Simulan na, Bonak.</span></div>
+    <div class="bg" id="bg"></div>
+    <p class="note">Food and sights are classic Albay picks — check opening hours and the Mayon advisory before you go.</p>
+  </div>
+</section>
+
+<style>
+.packs{background:var(--brl)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.pgrid{grid-template-columns:1fr}}
+</style>
+<section class="band packs" id="pack">
+  <div class="wrap">
+    <h2>Pack mo na</h2>
+    <p class="sub">Para walang "ay naiwan ko" sa SLEX.</p>
+    <div class="pgrid">
+      <div>
+        <div class="prog"><b id="pkn">0/0</b><div class="bar"><i id="pkb"></i></div></div>
+        <div class="ck" id="pk"></div>
+        <form class="addr" id="pkf"><input type="text" id="pkx" placeholder="Add something to pack" aria-label="Add something to pack"><button class="btn">Add</button></form>
+      </div>
+      <div class="card" style="align-self:start">
+        <h3 style="font-size:24px">Mayo's rules of the road</h3>
+        <ul style="padding-left:20px;margin:8px 0 0">
+          <li>Driver chooses the music. Shotgun shuts up. (Classic.)</li>
+          <li>The co-pilot is in charge of snacks, not directions.</li>
+          <li>Walang "malapit na" kung 3 hours pa.</li>
+          <li>Stop for gas when it's at a quarter tank, not at empty.</li>
+          <li>Whoever falls asleep first buys the pili tarts.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.phs .top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.upl{display:inline-flex;align-items:center;position:relative}
+.upl input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0;border:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.grid button{border:0;padding:0;border-radius:16px;overflow:hidden;aspect-ratio:1;background:var(--brl);cursor:pointer;position:relative}
+.grid img,.grid video{width:100%;height:100%;object-fit:cover;display:block}
+.grid .vb{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.55);color:#fff;border-radius:99px;padding:2px 8px;font-size:12px}
+.lb{position:fixed;inset:0;background:rgba(36,23,15,.94);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;z-index:20}
+.lb.on{display:flex}
+.lb img,.lb video{max-width:100%;max-height:72vh;border-radius:14px}
+.lb .r{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+</style>
+<section class="band phs" id="photos">
+  <div class="wrap">
+    <div class="top"><h2>Mga ebidensya</h2><label class="btn upl" id="upl" hidden>Add photos<input type="file" id="upf" accept="image/*,video/*" multiple></label></div>
+    <p class="sub" id="phst">Proof that Bonak actually drove all the way to Bicol.</p>
+    <div id="gal"><div class="empty"><b>Loading…</b></div></div>
+  </div>
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo"><div id="lbm"></div><div class="r"><button class="btn" id="lbdl" hidden>Download</button><button class="btn o" id="lbdel" style="color:#fff;border-color:#fff">Delete</button><button class="btn g" id="lbx">Close</button></div></div>
+</section>
+
+<style>
+footer{background:var(--gr);color:#fff6e6;text-align:center;font:800 22px "Baloo 2",sans-serif}
+footer small{display:block;font:600 14px Nunito,sans-serif;opacity:.85;margin-top:4px}
+@media(max-width:600px){
+  .band{padding-block:28px;padding-inline:16px}
+  h2{font-size:30px}
+  .card{padding:16px}
+  .swipe{display:block}
+}
+</style>
+<footer class="band">Ingat sa biyahe, Bonak. Dios mabalos!<small>Made with love (and a little bullying) by your sister.</small></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const saveL=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)).replace(/[^a-zA-Z0-9-]/g,'');
+const peso=n=>'₱'+(+n||0).toLocaleString('en-PH',{minimumFractionDigits:0,maximumFractionDigits:2});
+const fmtD=s=>{if(!s)return'';const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-PH',{weekday:'short',month:'short',day:'numeric'})};
+let db=null,assets=null,dls=null;
+
+/* ---------- tiny store: collections live in db when signed in, else in this browser ---------- */
+const COLS=['meta','hotels','ex','car','pack','bingo','photos'];
+const S={},R={};
+for(const c of COLS)S[c]=load('bk-'+c,{});
+const keepL=c=>{if(!db)saveL('bk-'+c,S[c])};
+const rerender=c=>{(R[c]||[]).forEach(f=>f())};
+const put=async(c,id,data)=>{S[c][id]=data;rerender(c);if(db){try{await db.doc(c+'/'+id).set(data)}catch(e){toast('Hindi na-save — check your signal.')}}else keepL(c)};
+const del=async(c,id)=>{delete S[c][id];rerender(c);if(db){try{await db.doc(c+'/'+id).delete()}catch(e){toast('Hindi na-delete — try again.')}}else keepL(c)};
+const on=(c,f)=>{(R[c]=R[c]||[]).push(f)};
+const toast=m=>{$('bm').textContent=m};
+
+/* ---------- mascots ---------- */
+const MAYO=['Bonak, seatbelt muna bago selfie.','Oragon ka, pero dahan-dahan sa kurbada.','Hindi ako sasabog. Ikaw lang ang mainit ang ulo sa traffic.','Tubig, hindi lang kape. Promise mo yan.','Kung nawala ka, normal lang. Waze is your friend.','Quarter tank na? Mag-gas ka na, wag nang mag-bonak.','Bawal mag-overtake sa kurbada. Hindi ito Fast and Furious.','I\u2019ve been standing here for centuries. You can wait 5 minutes sa stoplight.','Marhay na aldaw, Bonak! Drive safe.','Pag nakita mo ako na walang ulap, swerte ka. Picture agad.','Pili tarts ang bayad sa pagod mo.','Two hours na? Stretch break! Utos ng bulkan.'];
+const KID=['Are we there yet?','Gutom na ako.','Wiwi break please.','Bonak, mali yata yung liko.','Sino may hawak ng chips?','Ako na lang mag-drive. Joke.','Bicol Express? Hindi ko kaya yung anghang.','Nakatulog ako, nasaan na tayo?','Picture muna kami ni Mayo!'];
+let mi=0,ki=0;
+const nextJoke=()=>{mi=(mi+1+Math.floor(Math.random()*(MAYO.length-1)))%MAYO.length;ki=(ki+1+Math.floor(Math.random()*(KID.length-1)))%KID.length;$('bm').textContent=MAYO[mi];$('bc').textContent=KID[ki]};
+$('joke').addEventListener('click',nextJoke);
+const shake=()=>{const h=$('head');h.classList.remove('shake');void h.offsetWidth;h.classList.add('shake');$('bc').textContent=KID[(ki=(ki+1)%KID.length)]};
+$('head').addEventListener('click',shake);$('head').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();shake()}});
+$('head').addEventListener('animationend',()=>$('head').classList.remove('shake'));
+setInterval(()=>{if(!document.hidden)nextJoke()},12000);
+
+/* ---------- trip + countdown ---------- */
+const trip=()=>S.meta.trip||{};
+const fillTrip=()=>{const t=trip();for(const[k,id]of[['dep','tdep'],['from','tfrom'],['to','tto'],['ret','tret']]){const el=$(id);if(document.activeElement!==el)el.value=t[k]||''}tick()};
+on('meta',fillTrip);
+$('tripf').addEventListener('submit',e=>{e.preventDefault();put('meta','trip',{...trip(),dep:$('tdep').value,from:$('tfrom').value.trim().slice(0,80),to:$('tto').value.trim().slice(0,80),ret:$('tret').value});$('tst').textContent='Saved! Mayo is now counting.';setTimeout(()=>$('tst').textContent='',2500)});
+const tick=()=>{
+  const t=trip();if(!t.dep){$('cdd').textContent=$('cdh').textContent=$('cdm').textContent='–';$('cdn').textContent='Set your alis date below, Bonak.';return}
+  const ms=new Date(t.dep).getTime()-Date.now(),to=t.to||'Bicol';
+  if(ms<=0){$('cdd').textContent=$('cdh').textContent=$('cdm').textContent='0';$('cdn').textContent=`Nasa daan na! Road to ${to} \u2014 ingat, Bonak.`;return}
+  $('cdd').textContent=Math.floor(ms/864e5);$('cdh').textContent=Math.floor(ms/36e5)%24;$('cdm').textContent=Math.floor(ms/6e4)%60;
+  $('cdn').textContent=`bago umalis papuntang ${to}`;
+};
+setInterval(tick,30000);
+
+/* ---------- hotels ---------- */
+const HF={hn:'n',ha:'a',hi:'i',ho:'o',hr:'r',hp:'p',hph:'ph',hno:'no'};
+let editing=null;
+const nights=h=>{if(!h.i||!h.o)return 0;const n=Math.round((new Date(h.o)-new Date(h.i))/864e5);return n>0?n:0};
+const drawHotels=()=>{
+  const list=Object.entries(S.hotels).map(([id,h])=>({id,...h})).sort((a,b)=>(a.i||'9').localeCompare(b.i||'9'));
+  $('hlist').innerHTML=list.length?list.map(h=>{const n=nights(h),inEx=!!S.ex['h-'+h.id];
+    const rows=[['Booking ref',h.r],['Phone',h.ph],['Price',h.p?peso(h.p):''],['Notes',h.no]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
+    return `<article class="hc"><h3>${esc(h.n)}</h3><div class="meta">${esc(h.a||'')}${h.a&&(h.i||h.o)?' · ':''}${h.i?esc(fmtD(h.i)):''}${h.o?' → '+esc(fmtD(h.o)):''}${n?` · ${n} night${n>1?'s':''}`:''}</div>${rows?`<dl>${rows}</dl>`:''}<div class="acts">${h.p?`<button class="btn ${inEx?'g':''}" data-a="ex" data-id="${esc(h.id)}">${inEx?'Nasa Gastos na':'Add to Gastos'}</button>`:''}<button class="btn o" data-a="edit" data-id="${esc(h.id)}">Edit</button><button class="del" data-a="del" data-id="${esc(h.id)}" aria-label="Remove ${esc(h.n)}">×</button></div></article>`}).join('')
+  :'<div class="empty"><b>Wala pang hotel</b>Add the one you booked — or sa kotse na lang matutulog si Bonak?</div>';
+};
+on('hotels',drawHotels);on('ex',drawHotels);
+$('hf').addEventListener('submit',e=>{e.preventDefault();const h={};for(const[id,k]of Object.entries(HF)){let v=$(id).value.trim();if(k==='p')v=v?Math.round(parseFloat(v)*100)/100:'';h[k]=typeof v==='string'?v.slice(0,300):v}if(!h.n)return;
+  const id=editing||uid();put('hotels',id,h);if(S.ex['h-'+id]&&h.p)put('ex','h-'+id,{...S.ex['h-'+id],x:'Hotel: '+h.n,a:h.p});
+  editing=null;$('hf').reset();$('hsave').textContent='Add hotel';$('hcancel').hidden=true;toast('Hotel saved! May tulugan na si Bonak.')});
+$('hcancel').addEventListener('click',()=>{editing=null;$('hf').reset();$('hsave').textContent='Add hotel';$('hcancel').hidden=true});
+$('hlist').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const id=b.dataset.id,h=S.hotels[id];if(!h)return;
+  if(b.dataset.a==='del'){del('hotels',id)}
+  if(b.dataset.a==='edit'){editing=id;for(const[fid,k]of Object.entries(HF))$(fid).value=h[k]??'';$('hsave').textContent='Save changes';$('hcancel').hidden=false;$('hn').focus()}
+  if(b.dataset.a==='ex'&&!S.ex['h-'+id]){put('ex','h-'+id,{x:'Hotel: '+h.n,a:h.p,c:'Hotel',ts:Date.now()})}});
+
+/* ---------- break timer ---------- */
+const tmr=()=>S.meta.timer||{};
+const drawTimer=()=>{const t=tmr();
+  if(!t.s){$('tm').textContent='0:00';$('tmm').textContent='Tap start pag umalis na.';$('tmm').className='msg';return}
+  const m=Math.floor((Date.now()-t.s)/6e4),h=Math.floor(m/60);$('tm').textContent=h+':'+String(m%60).padStart(2,'0');
+  const w=m>=120;$('tmm').className='msg'+(w?' warn':'');
+  $('tmm').textContent=w?'2 hours na! Pahinga muna, Bonak. Utos ni Mayo.':m>=100?'Malapit na mag-2 hours. Hanap ka na ng gas station.':'Driving since your last break. Kaya pa!';
+};
+on('meta',drawTimer);setInterval(drawTimer,15000);
+$('tstart').addEventListener('click',()=>{put('meta','timer',{s:Date.now()});toast('Tara na, Bonak! Ingat sa daan!')});
+$('tbreak').addEventListener('click',()=>{put('meta','timer',{s:Date.now()});toast('Good job sa pahinga! Timer reset.')});
+$('tstop').addEventListener('click',()=>{put('meta','timer',{s:0});toast('Nakarating! Oragon ka talaga, Bonak.')});
+
+/* ---------- quick + expenses ---------- */
+const CATS=['Gas','Toll','Food','Hotel','Pasalubong','Activities','Bonak moments','Other'];
+$('ec').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
+const addEx=(x,a,c)=>put('ex',uid(),{x,a,c,ts:Date.now()});
+document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{const a=Math.round((parseFloat($('qamt').value)||0)*100)/100;if(!a){$('qamt').focus();$('qst').textContent='Lagyan mo muna ng amount, Bonak.';return}
+  addEx(b.dataset.q,a,b.dataset.q);$('qamt').value='';$('qst').textContent=`${b.dataset.q} ${peso(a)} added to Gastos.`;setTimeout(()=>$('qst').textContent='',2500)}));
+$('ef').addEventListener('submit',e=>{e.preventDefault();const x=$('ex').value.trim().slice(0,120),a=Math.round((parseFloat($('ea').value)||0)*100)/100;if(!x||!a){($('ex').value?$('ea'):$('ex')).focus();return}addEx(x,a,$('ec').value);$('ex').value='';$('ea').value='';$('ex').focus()});
+$('bf').addEventListener('submit',e=>{e.preventDefault();put('meta','budget',{v:Math.max(0,parseFloat($('bud').value)||0)});$('bud').blur()});
+const drawMoney=()=>{
+  const ex=Object.entries(S.ex).map(([id,e])=>({id,...e})),bud=+(S.meta.budget||{}).v||0,spent=ex.reduce((s,e)=>s+(+e.a||0),0),left=bud-spent;
+  if(document.activeElement!==$('bud'))$('bud').value=bud||'';
+  $('nb').textContent=bud?peso(bud):'–';$('ns').textContent=peso(spent);
+  $('nl').textContent=bud?(left<0?'−'+peso(-left):peso(left)):'–';$('nl').className=left<0?'over':'left';
+  $('mb').style.width=(bud?Math.min(100,spent/bud*100):0)+'%';
+  const pct=bud?spent/bud:0;
+  $('roast').textContent=!bud?'Set a budget para may konsensya.':left<0?'Over budget na! Sino nagpabili ng pili tarts? (Ikaw yun.)':pct>.8?'Konti na lang natira. Tubig na lang muna, hindi milk tea.':pct>.5?'Kalahati na. Chill lang, may pang-gas pa.':'Mayaman pa si Bonak. For now.';
+  const by=CATS.map(c=>[c,ex.filter(e=>e.c===c).reduce((s,e)=>s+(+e.a||0),0)]).filter(x=>x[1]>0),mx=Math.max(1,...by.map(x=>x[1]));
+  $('cats').innerHTML=by.map(([c,v])=>`<div class="cat"><span>${c}</span><div class="tr"><i style="width:${v/mx*100}%"></i></div><b>${peso(v)}</b></div>`).join('');
+  ex.sort((a,b)=>(b.ts||0)-(a.ts||0));
+  $('el').innerHTML=ex.map(e=>`<li><div>${esc(e.x)}<small>${esc(e.c)}</small></div><span class="amt">${peso(e.a)}</span><button class="del" data-id="${esc(e.id)}" aria-label="Remove ${esc(e.x)}">×</button></li>`).join('')||'<li><span class="note">Wala pang gastos. Suspicious.</span></li>';
+};
+on('ex',drawMoney);on('meta',drawMoney);
+$('el').addEventListener('click',e=>{const b=e.target.closest('.del');if(b)del('ex',b.dataset.id)});
+
+/* ---------- checklists (defaults + own items) ---------- */
+const list=(col,box,cnt,bar,form,inp,DEF)=>{
+  const draw=()=>{const st=S[col],items=[...DEF.map(([id,n],i)=>({id,n,o:i,def:1,...(st[id]||{})})),...Object.entries(st).filter(([id,v])=>v.n&&!DEF.some(d=>d[0]===id)).map(([id,v])=>({id,...v}))].filter(x=>!x.gone).sort((a,b)=>(a.o||0)-(b.o||0));
+    $(box).innerHTML=items.map(x=>`<label><input type="checkbox" data-id="${esc(x.id)}" ${x.c?'checked':''}><span>${esc(x.n)}</span><button type="button" class="del" data-id="${esc(x.id)}" aria-label="Remove ${esc(x.n)}">×</button></label>`).join('');
+    const d=items.filter(x=>x.c).length;$(cnt).textContent=d+'/'+items.length;$(bar).style.width=(items.length?d/items.length*100:0)+'%'};
+  on(col,draw);
+  const isDef=id=>DEF.some(d=>d[0]===id);
+  $(box).addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;const cur=S[col][id]||{};put(col,id,{...cur,c:e.target.checked})});
+  $(box).addEventListener('click',e=>{const b=e.target.closest('.del');if(!b)return;e.preventDefault();const id=b.dataset.id;isDef(id)?put(col,id,{gone:true}):del(col,id)});
+  $(form).addEventListener('submit',e=>{e.preventDefault();const n=$(inp).value.trim().slice(0,120);if(!n)return;$(inp).value='';put(col,uid(),{n,c:false,o:1000+Date.now()/1e10})});
+  draw();
+};
+list('car','car','ccn','ccb','carf','carn',[['c1','Driver\u2019s license (yung valid!)'],['c2','OR/CR sa glove box'],['c3','RFID loaded — Autosweep at Easytrip'],['c4','Gas full tank'],['c5','Tire pressure + spare tire'],['c6','Oil, coolant, wiper fluid'],['c7','Early warning device'],['c8','Phone mount + car charger'],['c9','Offline map downloaded'],['c10','Sunglasses para sa araw ng Quezon']]);
+list('pack','pk','pkn','pkb','pkf','pkx',[['p1','Damit for every day + extra'],['p2','Jacket (aircon war sa kotse)'],['p3','Toiletries'],['p4','Gamot + vitamins'],['p5','Powerbank'],['p6','Water bottles'],['p7','Snacks na hindi makalat'],['p8','Neck pillow (for the passengers lang)'],['p9','Cash for tolls and carinderias'],['p10','Payong'],['p11','Plastic bag para sa kalat'],['p12','Space sa bag for pili nuts']]);
+
+/* ---------- bingo ---------- */
+const BG=[['b1','Kumain ng Bicol Express'],['b2','Tikman ang laing'],['b3','Sili ice cream challenge'],['b4','Bumili ng pili nuts/tarts'],['b5','Makita si Mayon nang walang ulap'],['b6','Picture sa Cagsawa Ruins'],['b7','Bisitahin ang Daraga Church'],['b8','Sunset sa Lignon Hill'],['b9','Mayon ATV ride'],['b10','Nawala ng isang beses (inevitable)'],['b11','Sabihin ang "Oragon!"'],['b12','Nakarating nang buo at safe']];
+const BMSG=['Simulan na, Bonak.','Nag-uumpisa na!','Ang galing!','Halfway na sa bingo!','Malapit na!','BINGO! Mayo is erupting with pride. Oragon!'];
+const drawBingo=()=>{const n=BG.filter(([id])=>(S.bingo[id]||{}).c).length;
+  $('bg').innerHTML=BG.map(([id,t])=>{const c=(S.bingo[id]||{}).c;return `<button class="${c?'on':''}" data-id="${id}" aria-pressed="${!!c}">${t}</button>`}).join('');
+  $('bgn').textContent=n+'/12';$('bgm').textContent=BMSG[n===12?5:n===0?0:n<4?1:n<6?2:n<8?3:4];};
+on('bingo',drawBingo);
+$('bg').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;const id=b.dataset.id,c=!(S.bingo[id]||{}).c;put('bingo',id,{c});if(c)toast(BG.find(x=>x[0]===id)[1]+'? Check! Oragon!')});
+
+/* ---------- photos ---------- */
+let cur=null,armed=false;
+const src=p=>'/_blob/'+encodeURIComponent(p.a);
+const isV=p=>(p.t||'').startsWith('video');
+const drawPhotos=()=>{if(!db){$('gal').innerHTML=(window.claude?'<div class="empty"><b>Photos need sign-in</b>Open this on claude.ai while signed in to add photos.</div>':'<div class="empty"><b>Photo album lives in the Claude version</b>On this site, your trip photos stay in your phone\u2019s gallery. Everything else here saves on this phone.</div>');return}
+  const ps=Object.entries(S.photos).map(([id,p])=>({id,...p})).filter(p=>p.a).sort((a,b)=>(a.ts||0)-(b.ts||0));
+  $('gal').innerHTML=ps.length?`<div class="grid">${ps.map(p=>`<button data-id="${esc(p.id)}" aria-label="Open photo">${isV(p)?`<video src="${src(p)}" muted preload="metadata"></video><span class="vb">video</span>`:`<img src="${src(p)}" alt="Trip photo" loading="lazy">`}</button>`).join('')}</div>`:'<div class="empty"><b>Wala pang ebidensya</b>Tap "Add photos" — selfie with Mayo, please.</div>'};
+on('photos',drawPhotos);
+$('gal').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;cur={id:b.dataset.id,...S.photos[b.dataset.id]};armed=false;$('lbdel').textContent='Delete';
+  $('lbm').innerHTML=isV(cur)?`<video src="${src(cur)}" controls playsinline></video>`:`<img src="${src(cur)}" alt="Trip photo">`;$('lbdl').hidden=!dls;$('lbdel').hidden=!assets;$('lb').classList.add('on');$('lbx').focus()});
+const closeLb=()=>{$('lb').classList.remove('on');$('lbm').innerHTML='';cur=null};
+$('lbx').addEventListener('click',closeLb);$('lb').addEventListener('click',e=>{if(e.target===$('lb'))closeLb()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)closeLb()});
+$('lbdel').addEventListener('click',async()=>{if(!cur)return;if(!armed){armed=true;$('lbdel').textContent='Tap again to delete';return}const p=cur;closeLb();await del('photos',p.id);try{await assets.delete(p.a)}catch(e){}});
+$('lbdl').addEventListener('click',async()=>{if(!cur||!dls)return;const b=$('lbdl');try{b.textContent='Preparing…';const blob=await(await fetch(src(cur))).blob();const ext={'image/png':'png','image/webp':'webp','image/gif':'gif','video/mp4':'mp4','video/webm':'webm'}[(cur.t||blob.type||'').toLowerCase()]||(isV(cur)?'mp4':'jpg');await dls.save({filename:'Bonakcation '+(cur.ts?new Date(cur.ts).toLocaleDateString('en-PH').replace(/\//g,'-'):'')+' '+cur.id.slice(0,4)+'.'+ext,data:blob});b.textContent='Saved!'}catch(e){b.textContent=e&&e.code==='declined'?'Download':'Couldn\u2019t download'}});
+$('upf').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length||!assets)return;let ok=0;
+  for(const[i,f]of fs.entries()){$('phst').textContent=`Uploading ${i+1} of ${fs.length}…`;try{const r=await assets.upload(f);await put('photos',uid(),{a:r.id,t:r.contentType||f.type||'',ts:Date.now()});ok++}catch(err){$('phst').textContent=(err&&err.message)||'May isang hindi na-upload.'}}
+  if(ok)$('phst').textContent=`${ok} added. Ebidensya secured.`});
+
+/* ---------- first draw, then connect ---------- */
+fillTrip();drawHotels();drawTimer();drawMoney();drawBingo();
+$('gal').innerHTML='<div class="empty"><b>Loading…</b></div>';
+(async()=>{
+  const timer=setTimeout(drawPhotos,10000);
+  let d=null;try{d=await window.claude?.use?.('db')}catch(e){}
+  if(!d){clearTimeout(timer);drawPhotos();return}
+  db=d;
+  try{assets=await window.claude.use('assets')}catch(e){}
+  try{dls=await window.claude.use('downloads')}catch(e){}
+  if(assets)$('upl').hidden=false;
+  for(const c of COLS){
+    db.collection(c).onSnapshot(snap=>{clearTimeout(timer);const o={};snap.docs.forEach(x=>{o[x.id]={...x.data()}});S[c]=o;rerender(c)},()=>{});
+  }
+})();
+}
+</script>
+</body>
+</html>
