@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bonakcation</title>
-<meta name="claude:search" content="A funny road-trip planner app for a family drive to Bicol. It has a cartoon volcano mascot and a floating baby mascot that crack jokes, a departure countdown, hotel bookings you add yourself, an expense and budget tracker with gas and toll quick-adds, a driver break timer, a car checklist, a Bicol food and sights bingo card, mini games (make the volcano erupt with joy, feed the baby, clear the clouds off the volcano, a Bicol quiz, car challenges), a packing list and a photo album. Warm cream, light brown, terracotta and green colors, like a playful travel scrapbook.">
+<meta name="claude:search" content="A funny road-trip planner app for a family drive to Bicol. It has a cartoon volcano mascot and a floating baby mascot that crack jokes, a departure countdown, hotel bookings you add yourself, an expense and budget tracker with gas and toll quick-adds, a driver break timer, a car checklist, a Bicol food and sights bingo card, mini games (make the volcano erupt with joy, feed the baby, clear the clouds off the volcano, a Bicol quiz, car challenges, and finding eight little pili-nut characters hidden around the page), a packing list and a photo album. Warm cream, light brown, terracotta and green colors, like a playful travel scrapbook.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -320,6 +320,22 @@ html{scroll-padding-top:64px}
 .qz .fb{min-height:24px;font-weight:800;margin-top:10px;color:#7a5a44}
 .gbtn{border:0;background:#c4623d;color:#fff;border-radius:999px;padding:0 20px;min-height:48px;font-weight:800;cursor:pointer;font-size:16px}
 .gbtn.g{background:#4f7a4a}
+.band{position:relative}
+.pal{position:absolute;width:46px;height:54px;border:0;background:none;padding:0;cursor:pointer;z-index:4;transition:transform .2s}
+.pal:hover{transform:scale(1.12) rotate(-6deg)}
+.pal svg{width:100%;height:100%;overflow:visible}
+.pal.found{animation:palhop .5s ease-out}
+.pal.found::after{content:"";position:absolute;inset:-6px;border-radius:50%;box-shadow:0 0 0 3px #f6b04a;opacity:0;animation:ring .6s ease-out}
+@keyframes palhop{0%{transform:translateY(0)}40%{transform:translateY(-14px) scale(1.15)}100%{transform:translateY(0)}}
+@keyframes ring{from{opacity:1;transform:scale(.6)}to{opacity:0;transform:scale(1.4)}}
+.palsay{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(140%);background:#3b2418;color:#fff6e6;border-radius:18px;padding:10px 16px;font-weight:800;z-index:30;max-width:92vw;text-align:center;transition:transform .3s;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.palsay.on{transform:translateX(-50%) translateY(0)}
+.palsay small{display:block;font-weight:600;opacity:.8}
+.palgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.palgrid div{background:#fffaf0;border:2px dashed #d9bb94;border-radius:16px;padding:8px 4px;text-align:center;font-weight:800;font-size:13px;color:#7a5a44}
+.palgrid div.got{border-style:solid;border-color:#4f7a4a;color:#3b2418}
+.palgrid svg{width:40px;height:48px;display:block;margin:0 auto 4px}
+.palgrid div:not(.got) svg{filter:brightness(0);opacity:.18}
 .gbtn.o2{background:none;color:#c4623d;border:2px solid #c4623d}
 .ef{position:relative;height:340px;border-radius:18px;background:linear-gradient(#bfe0f0,#f6ecd9);overflow:hidden;user-select:none;touch-action:manipulation}
 .ef .ev{position:absolute;left:50%;bottom:0;width:min(440px,110%);transform:translateX(-50%);cursor:pointer;transform-origin:50% 100%}
@@ -351,6 +367,7 @@ html{scroll-padding-top:64px}
       <button role="tab" aria-selected="false" data-g="peek">Mayon peek-a-boo</button>
       <button role="tab" aria-selected="false" data-g="quiz">Bicol quiz</button>
       <button role="tab" aria-selected="false" data-g="dare">Car challenges</button>
+      <button role="tab" aria-selected="false" data-g="pals">Pili Pals</button>
     </div>
     <div class="gbox" id="g-erupt">
       <div class="ghead"><h3>Pa-erupt si Mayon</h3><div class="sc">Eruptions <span id="en">0</span></div></div>
@@ -394,6 +411,12 @@ html{scroll-padding-top:64px}
     <div class="gbox qz" id="g-quiz" hidden>
       <div class="ghead"><h3>Bicol quiz</h3><div class="sc">Q <span id="qn">1</span>/7 · Score <span id="qs">0</span></div></div>
       <div id="qbody"></div>
+    </div>
+    <div class="gbox" id="g-pals" hidden>
+      <div class="ghead"><h3>Hanapin ang Pili Pals</h3><div class="sc">Found <span id="pfn">0</span>/8</div></div>
+      <p style="margin:0 0 12px;color:#7a5a44">Eight shy pili nuts are hiding all over this app — sa hotels, sa gastos, kahit sa tabi ni Mayon. Tap them when you spot one.</p>
+      <div class="palgrid" id="palgrid"></div>
+      <div style="margin-top:12px"><button class="gbtn o2" id="palreset">Itago ulit sila</button></div>
     </div>
     <div class="gbox" id="g-dare" hidden>
       <div class="ghead"><h3>Car challenges</h3><div class="sc">Done <span id="dn">0</span></div></div>
@@ -463,6 +486,7 @@ footer small{display:block;font:600 14px Nunito,sans-serif;opacity:.85;margin-to
   .swipe{display:block}
 }
 </style>
+<div class="palsay" id="palsay" role="status" aria-live="polite"></div>
 <footer class="band">Ingat sa biyahe, Bonak. Dios mabalos!<small>Made with love (and a little bullying) by your sister.</small></footer>
 
 <script>
@@ -595,7 +619,7 @@ on('bingo',drawBingo);
 $('bg').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;const id=b.dataset.id,c=!(S.bingo[id]||{}).c;put('bingo',id,{c});if(c)toast(BG.find(x=>x[0]===id)[1]+'? Check! Oragon!')});
 
 /* ---------- games ---------- */
-document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));['erupt','feed','peek','quiz','dare'].forEach(g=>$('g-'+g).hidden=g!==b.dataset.g)}));
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));['erupt','feed','peek','quiz','dare','pals'].forEach(g=>$('g-'+g).hidden=g!==b.dataset.g)}));
 const best=()=>S.meta.best||{};
 const setBest=(k,v)=>put('meta','best',{...best(),[k]:v});
 const drawBest=()=>{const b=best();$('fb').textContent=b.feed||0;$('pb').textContent=b.peek?b.peek+'s':'–'};
@@ -680,6 +704,32 @@ const DARE=['Kantahin ang chorus ng paboritong OPM song ng driver.','Bilangin an
 let di=-1;const dn=()=>+(S.meta.dares||{}).n||0;on('meta',()=>$('dn').textContent=dn());
 $('dgo').addEventListener('click',()=>{let i;do{i=Math.floor(Math.random()*DARE.length)}while(i===di);di=i;$('dtxt').textContent=DARE[i]});
 $('ddone').addEventListener('click',()=>{if(di<0)return;put('meta','dares',{n:dn()+1});$('dtxt').textContent='Oragon! Another one?';di=-1});
+
+/* ---------- pili pals (original characters) ---------- */
+const palSVG=(pose,c1,c2)=>{const eyes=pose==='sleep'?'<path d="M17 30 q3 3 6 0 M27 30 q3 3 6 0" stroke="#3b2418" stroke-width="2.2" fill="none" stroke-linecap="round"/>':'<circle cx="20" cy="30" r="2.6" fill="#3b2418"/><circle cx="30" cy="30" r="2.6" fill="#3b2418"/><circle cx="21" cy="29" r=".9" fill="#fff"/><circle cx="31" cy="29" r=".9" fill="#fff"/>';
+  const arm=pose==='wave'?'<path d="M41 30 q8 -6 6 -14" stroke="'+c1+'" stroke-width="5" fill="none" stroke-linecap="round"/>':pose==='peek'?'<ellipse cx="10" cy="46" rx="6" ry="4" fill="'+c1+'"/><ellipse cx="40" cy="46" rx="6" ry="4" fill="'+c1+'"/>':pose==='shy'?'<ellipse cx="18" cy="38" rx="5" ry="4" fill="'+c1+'"/><ellipse cx="32" cy="38" rx="5" ry="4" fill="'+c1+'"/>':'';
+  const z=pose==='sleep'?'<text x="38" y="12" font-size="11" font-weight="800" fill="#7a5a44">z</text>':'';
+  return `<svg viewBox="0 0 50 60" aria-hidden="true"><path d="M25 4 C36 12 42 26 41 38 C40 50 33 56 25 56 C17 56 10 50 9 38 C8 26 14 12 25 4Z" fill="${c1}"/><path d="M25 4 C30 10 33 18 34 26 C30 22 20 22 16 26 C17 18 20 10 25 4Z" fill="${c2}" opacity=".45"/><path d="M25 5 q6 -6 12 -2 q-6 4 -12 2Z" fill="#4f7a4a"/><ellipse cx="25" cy="36" rx="12" ry="11" fill="#f6e3c4"/>${eyes}<ellipse cx="15" cy="37" rx="3.4" ry="2" fill="#e58a62" opacity=".8"/><ellipse cx="35" cy="37" rx="3.4" ry="2" fill="#e58a62" opacity=".8"/><path d="M22 40 q3 2.5 6 0" stroke="#3b2418" stroke-width="2" fill="none" stroke-linecap="round"/>${arm}${z}</svg>`};
+const PALS=[
+ {id:'pl1',n:'Pilipo',sec:'.hero',pos:'right:10px;bottom:10px',pose:'wave',c:['#a8774f','#c4623d'],t:'Hala, nakita mo agad ako!'},
+ {id:'pl2',n:'Pilita',sec:'#trip',pos:'right:12px;top:16px',pose:'shy',c:['#b98552','#e8743f'],t:'Shh… nagtatago ako kay Shingshing.'},
+ {id:'pl3',n:'Pilibert',sec:'#hotels',pos:'right:12px;top:14px',pose:'sleep',c:['#8f6342','#c4623d'],t:'Zzz… dito na lang ako matutulog sa hotel ninyo.'},
+ {id:'pl4',n:'Pilisa',sec:'#drive',pos:'right:12px;top:14px',pose:'peek',c:['#a8774f','#4f7a4a'],t:'Driver, eyes on the road! Ako na bahala sa snacks.'},
+ {id:'pl5',n:'Pilimon',sec:'#money',pos:'right:12px;top:14px',pose:'shy',c:['#9b6b45','#f6b04a'],t:'Uy, wag mo akong bilhin. Hindi ako pasalubong!'},
+ {id:'pl6',n:'Pilito',sec:'#bingo',pos:'right:12px;top:14px',pose:'wave',c:['#b07a4c','#e58a62'],t:'Bingo! Este, nakita mo ako. Same thing.'},
+ {id:'pl7',n:'Pilipina',sec:'#games',pos:'right:12px;top:14px',pose:'peek',c:['#a8774f','#f2a7b6'],t:'Pa-erupt mo ulit si Mayon, please!'},
+ {id:'pl8',n:'Pilibong',sec:'#pack',pos:'right:12px;top:14px',pose:'sleep',c:['#7d5537','#c4623d'],t:'Isama mo ako sa bag, Bonak. Promise tahimik ako.'}];
+const pals=()=>S.meta.pals||{};
+let psT;
+const palToast=(h,t)=>{const el=$('palsay');el.innerHTML=`${esc(h)}<small>${esc(t)}</small>`;el.classList.add('on');clearTimeout(psT);psT=setTimeout(()=>el.classList.remove('on'),3200)};
+for(const p of PALS){const host=document.querySelector(p.sec);if(!host)continue;const b=document.createElement('button');b.className='pal';b.dataset.p=p.id;b.style.cssText=p.pos;b.setAttribute('aria-label','A hidden Pili Pal');b.innerHTML=palSVG(p.pose,p.c[0],p.c[1]);host.appendChild(b)}
+document.addEventListener('click',e=>{const b=e.target.closest('.pal');if(!b)return;const p=PALS.find(x=>x.id===b.dataset.p);b.classList.remove('found');void b.offsetWidth;b.classList.add('found');
+  const got=pals(),isNew=!got[p.id];if(isNew)put('meta','pals',{...got,[p.id]:1});const n=Object.keys({...got,[p.id]:1}).length;
+  palToast(`${p.n}: "${p.t}"`,isNew?(n===8?'Lahat 8 nahanap mo! Oragon ka, Tati!':`Found ${n}/8 Pili Pals`):`Nakita mo na si ${p.n} dati. ${n}/8`)});
+const drawPals=()=>{const got=pals(),n=PALS.filter(p=>got[p.id]).length;$('pfn').textContent=n;
+  $('palgrid').innerHTML=PALS.map(p=>`<div class="${got[p.id]?'got':''}">${palSVG(p.pose,p.c[0],p.c[1])}${got[p.id]?p.n:'???'}</div>`).join('')};
+on('meta',drawPals);drawPals();
+$('palreset').addEventListener('click',()=>{put('meta','pals',{});palToast('Nagtago ulit ang Pili Pals!','Hanapin mo ulit sila, Bonak.')});
 
 /* ---------- photos ---------- */
 let cur=null,armed=false;
