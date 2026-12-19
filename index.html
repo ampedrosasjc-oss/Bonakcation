@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bonakcation</title>
-<meta name="claude:search" content="A funny road-trip planner app for a family drive to Bicol. It has a cartoon volcano mascot and a floating baby mascot that crack jokes, a departure countdown, hotel bookings you add yourself, an expense and budget tracker with gas and toll quick-adds, a driver break timer, a car checklist, a Bicol food and sights bingo card, a packing list and a photo album. Warm cream, light brown, terracotta and green colors, like a playful travel scrapbook.">
+<meta name="claude:search" content="A funny road-trip planner app for a family drive to Bicol. It has a cartoon volcano mascot and a floating baby mascot that crack jokes, a departure countdown, hotel bookings you add yourself, an expense and budget tracker with gas and toll quick-adds, a driver break timer, a car checklist, a Bicol food and sights bingo card, mini games (feed the baby, clear the clouds off the volcano, a Bicol quiz, car challenges), a packing list and a photo album. Warm cream, light brown, terracotta and green colors, like a playful travel scrapbook.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -100,7 +100,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .nav a:hover{background:rgba(255,255,255,.2)}
 html{scroll-padding-top:64px}
 </style>
-<nav class="nav" aria-label="Sections"><div class="scroll"><a href="#trip">Trip</a><a href="#hotels">Hotels</a><a href="#drive">Driver</a><a href="#money">Gastos</a><a href="#bingo">Bingo</a><a href="#pack">Pack</a><a href="#photos">Photos</a></div></nav>
+<nav class="nav" aria-label="Sections"><div class="scroll"><a href="#trip">Trip</a><a href="#hotels">Hotels</a><a href="#drive">Driver</a><a href="#money">Gastos</a><a href="#bingo">Bingo</a><a href="#games">Games</a><a href="#pack">Pack</a><a href="#photos">Photos</a></div></nav>
 
 <style>
 .trip .tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end}
@@ -282,6 +282,77 @@ html{scroll-padding-top:64px}
     <div class="bgtop"><b id="bgn">0/12</b><span class="note" id="bgm">Simulan na, Bonak.</span></div>
     <div class="bg" id="bg"></div>
     <p class="note">Food and sights are classic Albay picks — check opening hours and the Mayon advisory before you go.</p>
+  </div>
+</section>
+
+<style>
+.gm{background:var(--gr);color:#fff6e6}
+.gm h2{color:#fff6e6}.gm .sub{color:#f3e3c7}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{border:2px solid #fff6e6;background:none;color:#fff6e6;border-radius:999px;padding:0 16px;min-height:44px;font-weight:800;cursor:pointer}
+.tabs button[aria-selected=true]{background:#fff6e6;color:#3b2418}
+.gbox{background:#fff6e6;color:#3b2418;border-radius:24px;padding:18px}
+.ghead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.ghead h3{font-size:24px}
+.ghead .sc{font:800 20px "Baloo 2",sans-serif;color:#c4623d}
+.ghead .sc span{color:#4f7a4a}
+.field{position:relative;height:340px;border-radius:18px;background:linear-gradient(#cfe3c2,#f3e3c7);overflow:hidden;touch-action:manipulation;user-select:none}
+.field .kid{position:absolute;left:50%;bottom:10px;width:86px;height:86px;margin-left:-43px;border-radius:50%;border:4px solid #fff;background:#ead6b8 center/cover no-repeat;box-shadow:0 6px 14px rgba(0,0,0,.2);transition:transform .15s}
+.field .kid.yum{transform:scale(1.15)}.field .kid.hot{transform:rotate(-12deg) scale(1.1);border-color:#c4623d}
+.field .say{position:absolute;left:50%;bottom:104px;transform:translateX(-50%);background:#fff;border-radius:14px;padding:4px 12px;font-weight:800;white-space:nowrap;font-size:14px}
+.food{position:absolute;width:62px;height:62px;border:0;background:none;padding:0;cursor:pointer;animation:pop .2s ease-out}
+.food svg{width:100%;height:100%}
+@keyframes pop{from{transform:scale(.3)}to{transform:scale(1)}}
+.over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(255,246,230,.88);text-align:center;padding:16px}
+.over b{font:800 26px/1.1 "Baloo 2",sans-serif}
+.mayf{position:relative;height:340px;border-radius:18px;background:linear-gradient(#9cc7e3,#e9f1f4);overflow:hidden;user-select:none}
+.mayf svg.v{position:absolute;left:50%;bottom:0;width:min(420px,100%);transform:translateX(-50%)}
+.cloud{position:absolute;width:110px;height:64px;border:0;padding:0;background:none;cursor:pointer;transition:opacity .25s,transform .25s}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%;box-shadow:0 2px 0 rgba(0,0,0,.06)}
+.cloud::before{left:0;right:0;bottom:0;height:40px;border-radius:30px}
+.cloud::after{left:24px;top:0;width:58px;height:52px}
+.cloud.gone{opacity:0;transform:scale(.4);pointer-events:none}
+.qz .q{font:800 21px/1.25 "Baloo 2",sans-serif;margin:6px 0 12px}
+.qz .opts{display:grid;gap:8px}
+.qz .opts button{text-align:left;border:2px solid #d9bb94;background:#fffaf0;color:#3b2418;border-radius:16px;padding:10px 14px;min-height:48px;font-weight:700;cursor:pointer}
+.qz .opts button.ok{background:#4f7a4a;border-color:#4f7a4a;color:#fff}
+.qz .opts button.no{background:#c4623d;border-color:#c4623d;color:#fff}
+.qz .fb{min-height:24px;font-weight:800;margin-top:10px;color:#7a5a44}
+.gbtn{border:0;background:#c4623d;color:#fff;border-radius:999px;padding:0 20px;min-height:48px;font-weight:800;cursor:pointer;font-size:16px}
+.gbtn.g{background:#4f7a4a}
+.chal{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:16px 0}
+.chal b{font:800 clamp(22px,4vw,30px)/1.2 "Baloo 2",sans-serif;max-width:22em;min-height:2.4em}
+</style>
+<section class="band gm" id="games">
+  <div class="wrap">
+    <h2>Games ni Bonak</h2>
+    <p class="sub">For the passengers only. Driver, eyes on the road.</p>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-g="feed">Feed Shingshing</button>
+      <button role="tab" aria-selected="false" data-g="peek">Mayon peek-a-boo</button>
+      <button role="tab" aria-selected="false" data-g="quiz">Bicol quiz</button>
+      <button role="tab" aria-selected="false" data-g="dare">Car challenges</button>
+    </div>
+    <div class="gbox" id="g-feed">
+      <div class="ghead"><h3>Feed Shingshing</h3><div class="sc">Score <span id="fs">0</span> · Best <span id="fb">0</span> · <span id="ft">20</span>s</div></div>
+      <div class="field" id="ff"><div class="say" id="fsay">Tati, gutom na ako!</div><div class="kid" id="fkid" style="background-image:url(copilot.jpg)"></div>
+        <div class="over" id="fo"><b>Tap the food to feed Shingshing.</b><span>Pili tarts and chips = yum. Sili = ANGHANG, minus 2!</span><button class="gbtn" id="fgo">Start</button></div></div>
+    </div>
+    <div class="gbox" id="g-peek" hidden>
+      <div class="ghead"><h3>Mayon peek-a-boo</h3><div class="sc">Clouds left <span id="pl">0</span> · <span id="pt">15</span>s · Best <span id="pb">–</span></div></div>
+      <div class="mayf" id="pf">
+        <svg class="v" viewBox="0 0 400 260" aria-hidden="true"><path d="M0 260 C90 240 160 90 192 36 C196 28 204 28 208 36 C240 90 310 240 400 260Z" fill="#a8774f"/><path d="M192 36 C196 28 204 28 208 36 C222 62 232 84 240 104 C222 96 212 112 200 102 C188 112 178 96 160 104 C168 84 178 62 192 36Z" fill="#c4623d"/><path d="M40 252 C110 236 150 170 164 160 C188 182 214 172 236 160 C256 190 300 236 360 252Z" fill="#6f9b5f"/><ellipse cx="184" cy="150" rx="7" ry="9" fill="#3b2418"/><ellipse cx="216" cy="150" rx="7" ry="9" fill="#3b2418"/><path d="M188 170 Q200 182 212 170" stroke="#3b2418" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+        <div class="over" id="po"><b>Mayon is shy. Laging naka-ulap.</b><span>Tap every cloud before they come back. 15 seconds!</span><button class="gbtn" id="pgo">Start</button></div>
+      </div>
+    </div>
+    <div class="gbox qz" id="g-quiz" hidden>
+      <div class="ghead"><h3>Bicol quiz</h3><div class="sc">Q <span id="qn">1</span>/7 · Score <span id="qs">0</span></div></div>
+      <div id="qbody"></div>
+    </div>
+    <div class="gbox" id="g-dare" hidden>
+      <div class="ghead"><h3>Car challenges</h3><div class="sc">Done <span id="dn">0</span></div></div>
+      <div class="chal"><b id="dtxt">Tap the button. Whoever is NOT driving has to do it.</b><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="gbtn" id="dgo">Give me a challenge</button><button class="gbtn g" id="ddone">Nagawa ko!</button></div></div>
+    </div>
   </div>
 </section>
 
@@ -477,6 +548,70 @@ const drawBingo=()=>{const n=BG.filter(([id])=>(S.bingo[id]||{}).c).length;
 on('bingo',drawBingo);
 $('bg').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;const id=b.dataset.id,c=!(S.bingo[id]||{}).c;put('bingo',id,{c});if(c)toast(BG.find(x=>x[0]===id)[1]+'? Check! Oragon!')});
 
+/* ---------- games ---------- */
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));['feed','peek','quiz','dare'].forEach(g=>$('g-'+g).hidden=g!==b.dataset.g)}));
+const best=()=>S.meta.best||{};
+const setBest=(k,v)=>put('meta','best',{...best(),[k]:v});
+const drawBest=()=>{const b=best();$('fb').textContent=b.feed||0;$('pb').textContent=b.peek?b.peek+'s':'–'};
+on('meta',drawBest);
+/* feed shingshing */
+const FOOD={tart:'<svg viewBox="0 0 60 60"><ellipse cx="30" cy="38" rx="24" ry="12" fill="#a8774f"/><ellipse cx="30" cy="32" rx="24" ry="12" fill="#d9a066"/><ellipse cx="30" cy="30" rx="16" ry="7" fill="#f3d9a4"/><circle cx="30" cy="29" r="4" fill="#7a5a44"/></svg>',
+ chips:'<svg viewBox="0 0 60 60"><path d="M14 10 L46 10 L42 54 L18 54Z" fill="#4f7a4a"/><path d="M14 10 L46 10 L44 18 L16 18Z" fill="#c4623d"/><circle cx="30" cy="34" r="8" fill="#f3d9a4"/><text x="30" y="49" font-size="8" text-anchor="middle" fill="#fff" font-weight="800">CHIPS</text></svg>',
+ express:'<svg viewBox="0 0 60 60"><ellipse cx="30" cy="40" rx="24" ry="12" fill="#fff6e6" stroke="#d9bb94" stroke-width="3"/><ellipse cx="30" cy="38" rx="17" ry="7" fill="#e9b27a"/><circle cx="24" cy="37" r="3" fill="#c4623d"/><circle cx="35" cy="38" r="3" fill="#4f7a4a"/></svg>',
+ sili:'<svg viewBox="0 0 60 60"><path d="M40 10 C44 14 44 18 40 20 C30 30 20 44 12 50 C26 50 42 38 46 24 C48 18 46 14 40 10Z" fill="#d6332a"/><path d="M40 10 C38 6 42 4 46 6" stroke="#4f7a4a" stroke-width="4" fill="none" stroke-linecap="round"/></svg>'};
+const YUM=['Yum, Tati!','Sarap!','More please!','Busog na? Hindi pa!','Love you, Tati!'],HOT=['ANGHANG!!','Tati, tubig!','Bakit sili?!'];
+let fScore=0,fT=0,fRun=null,fSpawn=null;
+const ff=$('ff');
+const say=(t,c)=>{$('fsay').textContent=t;const k=$('fkid');k.className='kid '+c;clearTimeout(k._t);k._t=setTimeout(()=>k.className='kid',300)};
+const spawn=()=>{const kinds=['tart','chips','express','tart','chips','sili','sili'],k=kinds[Math.floor(Math.random()*kinds.length)];
+  const b=document.createElement('button');b.className='food';b.dataset.k=k;b.setAttribute('aria-label',k==='sili'?'Chili, avoid':'Food');b.innerHTML=FOOD[k];
+  const W=ff.clientWidth,H=ff.clientHeight;b.style.left=Math.random()*(W-66)+'px';b.style.top=Math.random()*(H-180)+8+'px';ff.appendChild(b);setTimeout(()=>b.remove(),k==='sili'?1500:1100)};
+ff.addEventListener('pointerdown',e=>{const b=e.target.closest('.food');if(!b||!fRun)return;e.preventDefault();
+  if(b.dataset.k==='sili'){fScore=Math.max(0,fScore-2);say(HOT[Math.floor(Math.random()*HOT.length)],'hot')}else{fScore++;say(YUM[Math.floor(Math.random()*YUM.length)],'yum')}
+  $('fs').textContent=fScore;b.remove()});
+$('fgo').addEventListener('click',()=>{fScore=0;fT=20;$('fs').textContent=0;$('ft').textContent=20;$('fo').hidden=true;say('Tati, gutom na ako!','');
+  fSpawn=setInterval(spawn,650);fRun=setInterval(()=>{fT--;$('ft').textContent=fT;if(fT<=0){clearInterval(fRun);clearInterval(fSpawn);fRun=null;ff.querySelectorAll('.food').forEach(x=>x.remove());
+    const nb=fScore>(best().feed||0);if(nb)setBest('feed',fScore);
+    $('fo').innerHTML=`<b>${fScore} na pagkain!</b><span>${fScore>=20?'Busog na busog si Shingshing. Tati, champion ka!':fScore>=10?'Medyo busog. Pwede pa ng pili tart.':'Tati, gutom pa rin si Shingshing!'}${nb?' New best!':''}</span><button class="gbtn" id="fgo2">Play again</button>`;$('fo').hidden=false;$('fgo2').addEventListener('click',()=>$('fgo').click())}},1000)});
+/* mayon peek-a-boo */
+let pRun=null,pRegrow=null,pT=0;const pf=$('pf');
+const cloudsLeft=()=>pf.querySelectorAll('.cloud:not(.gone)').length;
+$('pgo').addEventListener('click',()=>{pf.querySelectorAll('.cloud').forEach(c=>c.remove());$('po').hidden=true;
+  const W=pf.clientWidth;for(let i=0;i<12;i++){const c=document.createElement('button');c.className='cloud';c.setAttribute('aria-label','Cloud');c.style.left=(Math.random()*(W-110))+'px';c.style.top=(20+Math.random()*230)+'px';pf.appendChild(c)}
+  pT=15;$('pt').textContent=pT;$('pl').textContent=cloudsLeft();const t0=Date.now();
+  pRegrow=setInterval(()=>{const g=pf.querySelectorAll('.cloud.gone');if(g.length&&cloudsLeft()>0){g[Math.floor(Math.random()*g.length)].classList.remove('gone');$('pl').textContent=cloudsLeft()}},1400);
+  const end=win=>{clearInterval(pRun);clearInterval(pRegrow);pRun=null;const secs=Math.round((Date.now()-t0)/100)/10;
+    let msg;if(win){const b=best().peek;const nb=!b||secs<b;if(nb)setBest('peek',secs);msg=`<b>Nakita mo si Mayon! ${secs}s</b><span>Perfect cone, walang ulap. Swerte mo, Bonak!${nb?' New best!':''}</span>`}
+    else msg='<b>Nagtago ulit si Mayon.</b><span>Ganyan talaga siya. Try again, Bonak.</span>';
+    $('po').innerHTML=msg+'<button class="gbtn" id="pgo2">Play again</button>';$('po').hidden=false;$('pgo2').addEventListener('click',()=>$('pgo').click())};
+  pf._end=end;pRun=setInterval(()=>{pT--;$('pt').textContent=Math.max(0,pT);if(pT<=0)end(false)},1000)});
+pf.addEventListener('pointerdown',e=>{const c=e.target.closest('.cloud');if(!c||!pRun||c.classList.contains('gone'))return;e.preventDefault();c.classList.add('gone');const n=cloudsLeft();$('pl').textContent=n;if(n===0)pf._end(true)});
+/* quiz */
+const QZ=[['Saang probinsya matatagpuan si Mayon?',['Albay','Batangas (tabi ng Taal)','Sa Instagram lang'],0],
+ ['Ano ang ibig sabihin ng "Oragon" sa Bikol?',['Matapang / astig','Gutom na','Orange na dragon'],0],
+ ['Ano ang main ingredients ng Bicol Express?',['Baboy, gata at sili','Tren at pasahero','Ice cream at sili'],0],
+ ['Gawa saan ang laing?',['Dahon ng gabi sa gata','Dahon ng saging','Natirang Bicol Express'],0],
+ ['Ang Cagsawa Ruins ay labi ng isang...',['Simbahan na natabunan sa pagsabog ni Mayon noong 1814','Mall na nagsara','Bahay ni Bonak'],0],
+ ['Bakit sikat si Mayon?',['Halos perpektong hugis-cone','Kasi may WiFi sa tuktok','Kumakanta siya tuwing Pasko'],0],
+ ['Saan galing ang sikat na pili nuts?',['Bicol','Baguio','Sa bulsa ni Shingshing'],0]];
+let qi=0,qs=0,qorder=[];
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const drawQ=()=>{$('qn').textContent=Math.min(qi+1,QZ.length);$('qs').textContent=qs;
+  if(qi>=QZ.length){const r=qs===7?'Perfect! Oragon ka, Bonak!':qs>=5?'Ang galing! Pwede ka nang tour guide.':qs>=3?'Pwede na. Basa-basa rin pag may time.':'Bonak talaga. Pero love ka pa rin namin.';
+    $('qbody').innerHTML=`<div class="q">${qs}/7 — ${r}</div><button class="gbtn" id="qagain">Ulitin</button>`;$('qagain').addEventListener('click',()=>{qi=0;qs=0;drawQ()});return}
+  const[q,opts,ok]=QZ[qi];qorder=shuffle(opts.map((t,i)=>({t,i})));
+  $('qbody').innerHTML=`<div class="q">${q}</div><div class="opts">${qorder.map((o,j)=>`<button data-j="${j}">${o.t}</button>`).join('')}</div><div class="fb" id="qfb"></div>`};
+$('qbody').addEventListener('click',e=>{const b=e.target.closest('.opts button');if(!b||b.disabled)return;const o=qorder[+b.dataset.j],right=o.i===QZ[qi][2];
+  $('qbody').querySelectorAll('.opts button').forEach((x,j)=>{x.disabled=true;if(qorder[j].i===QZ[qi][2])x.classList.add('ok')});if(!right)b.classList.add('no');
+  if(right)qs++;$('qs').textContent=qs;$('qfb').textContent=right?['Tama! Oragon!','Galing mo, Tati!','Correct! Mayon approves.'][qi%3]:['Mali, Bonak. Haha.','Hindi yan, Tati!','Sablay! Pero cute ka pa rin.'][qi%3];
+  setTimeout(()=>{qi++;drawQ()},1300)});
+drawQ();
+/* car challenges */
+const DARE=['Kantahin ang chorus ng paboritong OPM song ng driver.','Bilangin ang makikitang kalabaw sa susunod na 10 minuto.','Mag-impersonate ng tour guide sa susunod na town.','Hanapin ang jeep na may pinakanakakatawang pangalan.','Sabihin ang "Oragon!" tuwing makakakita ng Mayon sign.','Gumawa ng 1-minute vlog intro: "Hi guys, welcome back sa channel ko..."','Mag-selfie na pinaka-pangit na mukha. Required.','Bawal magsabi ng "malapit na" sa loob ng 30 minuto.','Pakainin ang driver ng snack (safely!).','Mag-isip ng bagong nickname para kay Shingshing.','I-describe si Mayon gamit lang ang 3 salita.','Magkwento ng pinaka-bonak moment mo this year.','Ikaw ang DJ: 3 kanta, walang skip.','Magpasalamat sa driver na parang nanalo sa award.'];
+let di=-1;const dn=()=>+(S.meta.dares||{}).n||0;on('meta',()=>$('dn').textContent=dn());
+$('dgo').addEventListener('click',()=>{let i;do{i=Math.floor(Math.random()*DARE.length)}while(i===di);di=i;$('dtxt').textContent=DARE[i]});
+$('ddone').addEventListener('click',()=>{if(di<0)return;put('meta','dares',{n:dn()+1});$('dtxt').textContent='Oragon! Another one?';di=-1});
+
 /* ---------- photos ---------- */
 let cur=null,armed=false;
 const src=p=>'/_blob/'+encodeURIComponent(p.a);
@@ -496,7 +631,7 @@ $('upf').addEventListener('change',async e=>{const fs=[...e.target.files];e.targ
   if(ok)$('phst').textContent=`${ok} added. Ebidensya secured.`});
 
 /* ---------- first draw, then connect ---------- */
-fillTrip();drawHotels();drawTimer();drawMoney();drawBingo();
+fillTrip();drawHotels();drawTimer();drawMoney();drawBingo();drawBest();$('dn').textContent=dn();
 $('gal').innerHTML='<div class="empty"><b>Loading…</b></div>';
 (async()=>{
   const timer=setTimeout(drawPhotos,10000);
