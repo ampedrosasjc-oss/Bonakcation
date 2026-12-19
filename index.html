@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bonakcation</title>
-<meta name="claude:search" content="A funny road-trip planner app for a family drive to Bicol. It has a cartoon volcano mascot and a floating baby mascot that crack jokes, a departure countdown, hotel bookings you add yourself, an expense and budget tracker with gas and toll quick-adds, a driver break timer, a car checklist, a Bicol food and sights bingo card, mini games (feed the baby, clear the clouds off the volcano, a Bicol quiz, car challenges), a packing list and a photo album. Warm cream, light brown, terracotta and green colors, like a playful travel scrapbook.">
+<meta name="claude:search" content="A funny road-trip planner app for a family drive to Bicol. It has a cartoon volcano mascot and a floating baby mascot that crack jokes, a departure countdown, hotel bookings you add yourself, an expense and budget tracker with gas and toll quick-adds, a driver break timer, a car checklist, a Bicol food and sights bingo card, mini games (make the volcano erupt with joy, feed the baby, clear the clouds off the volcano, a Bicol quiz, car challenges), a packing list and a photo album. Warm cream, light brown, terracotta and green colors, like a playful travel scrapbook.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -320,6 +320,24 @@ html{scroll-padding-top:64px}
 .qz .fb{min-height:24px;font-weight:800;margin-top:10px;color:#7a5a44}
 .gbtn{border:0;background:#c4623d;color:#fff;border-radius:999px;padding:0 20px;min-height:48px;font-weight:800;cursor:pointer;font-size:16px}
 .gbtn.g{background:#4f7a4a}
+.gbtn.o2{background:none;color:#c4623d;border:2px solid #c4623d}
+.ef{position:relative;height:340px;border-radius:18px;background:linear-gradient(#bfe0f0,#f6ecd9);overflow:hidden;user-select:none;touch-action:manipulation}
+.ef .ev{position:absolute;left:50%;bottom:0;width:min(440px,110%);transform:translateX(-50%);cursor:pointer;transform-origin:50% 100%}
+.ef.boom{background:linear-gradient(#f6c89a,#f6ecd9)}
+.ef.boom .ev{animation:rumble .12s linear 8}
+.ef .ev.wig{animation:wig .3s ease-in-out}
+@keyframes wig{0%,100%{transform:translateX(-50%) rotate(0)}30%{transform:translateX(-50%) rotate(-3deg)}70%{transform:translateX(-50%) rotate(3deg)}}
+@keyframes rumble{0%,100%{transform:translateX(-50%)}25%{transform:translateX(calc(-50% - 4px))}75%{transform:translateX(calc(-50% + 4px))}}
+.emeter{position:absolute;left:12px;right:12px;top:12px;height:16px;background:rgba(255,255,255,.7);border-radius:99px;overflow:hidden;z-index:2}
+.emeter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f6b04a,#c4623d);border-radius:99px;transition:width .2s}
+.esay{position:absolute;left:50%;top:38px;transform:translateX(-50%);background:#fff;border-radius:16px;padding:6px 14px;font-weight:800;z-index:2;text-align:center;max-width:90%;font-size:15px}
+.ezz{position:absolute;left:62%;top:42%;font:800 22px "Baloo 2",sans-serif;color:#7a5a44;animation:zz 2s ease-in-out infinite}
+@keyframes zz{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-10px);opacity:1}}
+.pt{position:absolute;left:50%;top:44%;width:28px;height:28px;pointer-events:none;z-index:3;animation:fly 1.8s cubic-bezier(.2,.7,.4,1) forwards}
+.pt svg{width:100%;height:100%}
+@keyframes fly{0%{transform:translate(0,0) scale(.3) rotate(0);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1) rotate(var(--r));opacity:0}}
+.ebtns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+@media(max-width:600px){.ebtns{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .chal{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:16px 0}
 .chal b{font:800 clamp(22px,4vw,30px)/1.2 "Baloo 2",sans-serif;max-width:22em;min-height:2.4em}
 </style>
@@ -328,12 +346,40 @@ html{scroll-padding-top:64px}
     <h2>Games ni Bonak</h2>
     <p class="sub">For the passengers only. Driver, eyes on the road.</p>
     <div class="tabs" role="tablist">
-      <button role="tab" aria-selected="true" data-g="feed">Feed Shingshing</button>
+      <button role="tab" aria-selected="true" data-g="erupt">Pa-erupt si Mayon</button>
+      <button role="tab" aria-selected="false" data-g="feed">Feed Shingshing</button>
       <button role="tab" aria-selected="false" data-g="peek">Mayon peek-a-boo</button>
       <button role="tab" aria-selected="false" data-g="quiz">Bicol quiz</button>
       <button role="tab" aria-selected="false" data-g="dare">Car challenges</button>
     </div>
-    <div class="gbox" id="g-feed">
+    <div class="gbox" id="g-erupt">
+      <div class="ghead"><h3>Pa-erupt si Mayon</h3><div class="sc">Eruptions <span id="en">0</span></div></div>
+      <div class="ef" id="erf">
+        <div class="emeter"><i id="em"></i></div>
+        <div class="esay" id="esay">Zzz… Gisingin mo ako, Bonak.</div>
+        <svg class="ev" id="ev" viewBox="0 0 400 300" role="img" aria-label="Mayon volcano, tap to tickle">
+          <g id="elava" opacity="0"><path d="M178 70 C170 30 190 0 200 -20 C210 0 230 30 222 70Z" fill="#e8743f"/><circle cx="200" cy="40" r="16" fill="#f6b04a"/></g>
+          <path d="M20 300 C100 280 160 120 188 68 C194 58 206 58 212 68 C240 120 300 280 380 300Z" fill="#a8774f"/>
+          <path d="M188 68 C194 58 206 58 212 68 C228 98 238 122 246 142 C226 132 214 150 200 138 C186 150 174 132 154 142 C162 122 172 98 188 68Z" fill="#c4623d"/>
+          <ellipse id="eglow" cx="200" cy="66" rx="14" ry="5" fill="#f6b04a" opacity="0"/>
+          <path d="M60 292 C130 274 166 206 180 196 C200 218 226 208 244 196 C262 226 300 274 350 292Z" fill="#6f9b5f"/>
+          <g id="eyes"><ellipse cx="182" cy="190" rx="8" ry="10" fill="#3b2418"/><ellipse cx="218" cy="190" rx="8" ry="10" fill="#3b2418"/><circle cx="185" cy="186" r="3" fill="#fff"/><circle cx="221" cy="186" r="3" fill="#fff"/></g>
+          <g id="sleepy"><path d="M174 192 Q182 198 190 192" stroke="#3b2418" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M210 192 Q218 198 226 192" stroke="#3b2418" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+          <g id="happy" opacity="0"><path d="M174 194 Q182 182 190 194" stroke="#3b2418" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M210 194 Q218 182 226 194" stroke="#3b2418" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+          <ellipse id="eblush" cx="168" cy="210" rx="11" ry="6" fill="#e58a62" opacity=".4"/><ellipse id="eblush2" cx="232" cy="210" rx="11" ry="6" fill="#e58a62" opacity=".4"/>
+          <path id="emouth" d="M192 214 Q200 220 208 214" stroke="#3b2418" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="ezz" id="ezz">z z z</div>
+      </div>
+      <div class="ebtns">
+        <button class="gbtn" data-e="tickle">Kilitiin</button>
+        <button class="gbtn g" data-e="sili">Bigyan ng sili</button>
+        <button class="gbtn o2" data-e="sing">Kantahan</button>
+        <button class="gbtn o2" data-e="compliment">Purihin</button>
+      </div>
+      <p class="note" style="color:#7a5a44;margin:10px 0 0">Tap Mayon or the buttons. Fill her kilig meter and watch her erupt — cutely. Pure joy lang, walang lava na totoo.</p>
+    </div>
+    <div class="gbox" id="g-feed" hidden>
       <div class="ghead"><h3>Feed Shingshing</h3><div class="sc">Score <span id="fs">0</span> · Best <span id="fb">0</span> · <span id="ft">20</span>s</div></div>
       <div class="field" id="ff"><div class="say" id="fsay">Tati, gutom na ako!</div><div class="kid" id="fkid" style="background-image:url(copilot.jpg)"></div>
         <div class="over" id="fo"><b>Tap the food to feed Shingshing.</b><span>Pili tarts and chips = yum. Sili = ANGHANG, minus 2!</span><button class="gbtn" id="fgo">Start</button></div></div>
@@ -549,11 +595,34 @@ on('bingo',drawBingo);
 $('bg').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;const id=b.dataset.id,c=!(S.bingo[id]||{}).c;put('bingo',id,{c});if(c)toast(BG.find(x=>x[0]===id)[1]+'? Check! Oragon!')});
 
 /* ---------- games ---------- */
-document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));['feed','peek','quiz','dare'].forEach(g=>$('g-'+g).hidden=g!==b.dataset.g)}));
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));['erupt','feed','peek','quiz','dare'].forEach(g=>$('g-'+g).hidden=g!==b.dataset.g)}));
 const best=()=>S.meta.best||{};
 const setBest=(k,v)=>put('meta','best',{...best(),[k]:v});
 const drawBest=()=>{const b=best();$('fb').textContent=b.feed||0;$('pb').textContent=b.peek?b.peek+'s':'–'};
 on('meta',drawBest);
+/* pa-erupt si mayon */
+const ESAY={tickle:['Hihihi! Wag dyan!','Kiliti! Bonak, tama na!','Hahaha, may kiliti ako sa crater!'],sili:['ANGHANG! Umiinit na ako!','Sili?! Bicolana ako, kaya ko yan!','Mas mainit pa ako sa Bicol Express!'],sing:['Uy, kinakantahan ako… kilig!','Encore! Encore!','Ang ganda ng boses mo, Bonak. Joke.'],compliment:['Perfect cone daw ako? Totoo naman.','Stop, nahihiya ako… (wag mong i-stop)','Ikaw rin, Bonak, maganda. Medyo.']};
+const EADD={tickle:9,sili:22,sing:14,compliment:12};
+const EBOOM=['BOOM! Kilig eruption!','Pumutok ako… sa saya!','Lava? Hindi. Pili tarts at puso!','Ayan na! Erupting with love!'];
+let ek=0,eBusy=false,eDecay=null;const ef=$('erf'),ev=$('ev');
+const eCount=()=>+(S.meta.erupt||{}).n||0;on('meta',()=>$('en').textContent=eCount());$('en').textContent=eCount();
+const eFace=()=>{const awake=ek>5;$('sleepy').style.opacity=awake?0:1;$('ezz').hidden=awake;$('eyes').style.opacity=awake&&ek<80?1:0;$('happy').style.opacity=ek>=80?1:0;
+  const bl=.4+ek/170;$('eblush').setAttribute('opacity',bl);$('eblush2').setAttribute('opacity',bl);$('eglow').setAttribute('opacity',Math.min(1,ek/90));
+  $('emouth').setAttribute('d',ek>=60?'M188 212 Q200 228 212 212':'M192 214 Q200 220 208 214');$('em').style.width=ek+'%'};
+const PART=['<svg viewBox="0 0 30 30"><path d="M15 27 C3 18 2 10 8 6 C12 4 15 8 15 10 C15 8 18 4 22 6 C28 10 27 18 15 27Z" fill="#e8743f"/></svg>','<svg viewBox="0 0 30 30"><ellipse cx="15" cy="17" rx="12" ry="7" fill="#d9a066"/><ellipse cx="15" cy="15" rx="8" ry="4" fill="#f3d9a4"/></svg>','<svg viewBox="0 0 30 30"><path d="M15 2 L18 12 L28 15 L18 18 L15 28 L12 18 L2 15 L12 12Z" fill="#f6b04a"/></svg>','<svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="6" fill="#fff6e6"/><g fill="#f2a7b6"><circle cx="15" cy="6" r="5"/><circle cx="24" cy="15" r="5"/><circle cx="15" cy="24" r="5"/><circle cx="6" cy="15" r="5"/></g><circle cx="15" cy="15" r="4" fill="#f6b04a"/></svg>','<svg viewBox="0 0 30 30"><path d="M15 27 C3 18 2 10 8 6 C12 4 15 8 15 10 C15 8 18 4 22 6 C28 10 27 18 15 27Z" fill="#c4623d"/></svg>'];
+const boom=()=>{eBusy=true;ef.classList.add('boom');$('elava').setAttribute('opacity',1);$('esay').textContent=EBOOM[Math.floor(Math.random()*EBOOM.length)];
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for(let i=0;i<(rm?0:36);i++){const d=document.createElement('div');d.className='pt';d.innerHTML=PART[i%PART.length];const a=-Math.PI/2+(Math.random()-.5)*2.4,r=120+Math.random()*170;
+    d.style.setProperty('--x',Math.cos(a)*r+'px');d.style.setProperty('--y',Math.sin(a)*r+60+'px');d.style.setProperty('--r',(Math.random()*720-360)+'deg');d.style.animationDelay=(Math.random()*.4)+'s';ef.appendChild(d);setTimeout(()=>d.remove(),2400)}
+  put('meta','erupt',{n:eCount()+1});
+  setTimeout(()=>{ef.classList.remove('boom');$('elava').setAttribute('opacity',0);ek=0;eFace();$('esay').textContent='Haaay, ang sarap. Again, Bonak?';eBusy=false},2600)};
+const poke=k=>{if(eBusy)return;ek=Math.min(100,ek+EADD[k]);const L=ESAY[k];$('esay').textContent=L[Math.floor(Math.random()*L.length)];
+  ev.classList.remove('wig');void ev.getBoundingClientRect();ev.classList.add('wig');eFace();if(ek>=100)boom();
+  clearInterval(eDecay);eDecay=setInterval(()=>{if(eBusy)return;ek=Math.max(0,ek-3);eFace();if(!ek){clearInterval(eDecay);$('esay').textContent='Zzz… Gisingin mo ulit ako, Bonak.'}},700)};
+ev.addEventListener('click',()=>poke('tickle'));
+document.querySelectorAll('[data-e]').forEach(b=>b.addEventListener('click',()=>poke(b.dataset.e)));
+eFace();
+
 /* feed shingshing */
 const FOOD={tart:'<svg viewBox="0 0 60 60"><ellipse cx="30" cy="38" rx="24" ry="12" fill="#a8774f"/><ellipse cx="30" cy="32" rx="24" ry="12" fill="#d9a066"/><ellipse cx="30" cy="30" rx="16" ry="7" fill="#f3d9a4"/><circle cx="30" cy="29" r="4" fill="#7a5a44"/></svg>',
  chips:'<svg viewBox="0 0 60 60"><path d="M14 10 L46 10 L42 54 L18 54Z" fill="#4f7a4a"/><path d="M14 10 L46 10 L44 18 L16 18Z" fill="#c4623d"/><circle cx="30" cy="34" r="8" fill="#f3d9a4"/><text x="30" y="49" font-size="8" text-anchor="middle" fill="#fff" font-weight="800">CHIPS</text></svg>',
