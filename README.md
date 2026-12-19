@@ -1,8 +1,8 @@
 # Bonakcation 🌋🚗
 
-A funny road-trip planner for Bonak's drive to Bicol — with Mayo the Mayon volcano and the bobblehead co-pilot.
+A funny road-trip planner for Tati (a.k.a. Bonak) on the way to Bicol — with Mayon the volcano and Shingshing, the floating baby mascot.
 
-- Trip countdown, hotels, expenses & budget, driver break timer, car checklist, Bicol bingo, packing list
+- Trip countdown, hotels, expenses & budget, break timer for the driver, car checklist, Bicol bingo, packing list
 - Everything saves on the phone you use it on (browser storage)
 - Just open `index.html`, or turn on **GitHub Pages** (Settings → Pages → Deploy from branch → `main` / root)
 
